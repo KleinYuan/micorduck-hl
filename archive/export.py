@@ -91,11 +91,13 @@ def graph():
 
 
 def make(gains):
-    assert 8 <= len(gains) <= 14
+    if not 8 <= len(gains) <= 14:
+        raise ValueError("Unexpected gain vector")
 
     model = graph()
     g = model.graph
-    assert g.node[-1].output[0] == "actions"
+    if g.node[-1].output[0] != "actions":
+        raise ValueError("Unexpected base graph output")
     g.node[-1].output[0] = "base"
     width = 17
     for name in ["h", "c"]:
@@ -195,7 +197,8 @@ def make(gains):
         out="pending",
     )
     _, boost, neck, rate, history, *balance = gains
-    assert history
+    if not history:
+        raise ValueError("Walking feedback requires history")
     factors = boost * LEGS
     factors[5:7] = [neck, neck * 0.5]
     error = sub("pending", op("Div", obs(*range(6, 20)), 0.88))

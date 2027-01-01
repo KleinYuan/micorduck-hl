@@ -37,14 +37,16 @@ class Setting:
 class Plant:
     sensor_params = None
 
-    def __init__(self, *, edge_height=None, scene_hook=None):
+    def __init__(self, *, edge_height=None, scene_hook=None, original_reset=False):
+        self.original_reset = original_reset
         with redirect_stdout(io.StringIO()):
             m, d, b = robot(edge_height=edge_height, scene_hook=scene_hook)
         self.edge_height = edge_height
         self.floor_ids = (0,) if edge_height is None else (0, m.geom("far_floor").id)
         self.start_x = 0.0
         self.m, self.d, self.b = m, d, b
-        assert list(b.actuator) == NAMES and m.opt.timestep == 0.005
+        if list(b.actuator) != NAMES or m.opt.timestep != 0.005:
+            raise ValueError("Wrong motor order or simulation time step")
         self.qid = b.qpos_indexes
         self.vid = b.dof_indexes
         self.base = {
@@ -95,10 +97,24 @@ class Plant:
         mj.mju_normalize4(d.qpos[3:7])
         d.qpos[2] = 0.005
         mj.mj_forward(m, d)
-        d.qpos[2] += (
-            max(-x.dist for x in d.contact if any(i in x.geom for i in self.floor_ids))
-            + 0.0003
-        )
+
+        def place_above_floor():
+            depths = [
+                -hit.dist
+                for hit in d.contact
+                if any(i in self.floor_ids for i in hit.geom)
+            ]
+            if not depths:
+                raise ValueError("No supporting surface at this start pose")
+            d.qpos[2] += max(depths) + 0.0003
+
+        place_above_floor()
+        if not self.original_reset:
+            # Deep initial intersections can miss a thin mat. Probe again near
+            # the surface so the uppermost support sets the 0.3 mm clearance.
+            d.qpos[2] -= 0.003
+            mj.mj_forward(m, d)
+            place_above_floor()
         d.qvel[3:6] = r.gyro[k]
         d.qvel[self.vid] = r.v[k]
         mj.mj_forward(m, d)

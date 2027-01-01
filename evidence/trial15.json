@@ -5,7 +5,7 @@
     "live15.jsonl": "06f1831621113dd999d86a4eda90e7820d6e85c771f20a3006e0c140fd392ff0",
     "live15.mp4": "71306f2eb276d4e02025fba076d8507479fe7761db39163e4da4f89ef845a697",
     "walk.onnx": "ba227359cd4bc4b630f8fdea74a9e651b407d156ae0a9c23ef20cae45d7b575c",
-    "walking-comparison.mp4": "9158a188bd77faa8869b9af89eeea29e91015672b7eb013affa20c1ad08e17ce"
+    "walking-comparison.mp4": "6535515eaeb5cc329230bc16374e85f9812330c25ba5b630b65fac4a725a37c3"
   },
   "method": "Closed loop, archived arithmetic controller. Applied velocity schedule and packet intervals from the same recording. No motor target or pose replay during walking.",
   "fit": "Trial 15 controller, including this walk in the fit. Not a held-out prediction.",
@@ -29,7 +29,8 @@
       24,
       480,
       456
-    ]
+    ],
+    "privacy_edit": "After rendering, cropped the camera panel to x=16, y=40, width=566, height=536. Softened the upper right background. Motion and timing unchanged."
   },
   "rendering": {
     "source": "Native MuJoCo with both contact boxes visible. Only the real panel reads USB frames.",

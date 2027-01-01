@@ -125,10 +125,15 @@ class Slot:
         self.phase = self.amp = np.zeros((1, 1, 2), dtype="f4")
 
     def __call__(self, x):
-        data = {"obs": np.asarray(x, dtype="f4")[None]}
+        obs = np.asarray(x, dtype="f4")
+        if obs.shape != (61,) or not np.isfinite(obs).all():
+            raise ValueError("Expected 61 finite inputs")
+        data = {"obs": obs[None]}
         if self.state:
             data.update(h_in=self.phase, c_in=self.amp)
         y, *state = self.session.run(None, data)
+        if not np.isfinite(y).all() or any(not np.isfinite(v).all() for v in state):
+            raise ValueError("Invalid response from walking graph")
         if state:
             self.phase, self.amp = state
         return y[0].astype(float)
@@ -138,7 +143,7 @@ def verify():
     model = build()
     raw = model.SerializeToString()
     ops = {n.op_type for n in model.graph.node}
-    assert not model.functions and ops <= {
+    allowed = {
         "Mul",
         "Div",
         "Sub",
@@ -153,6 +158,10 @@ def verify():
         "Cast",
         "Concat",
     }
+    if model.functions or not ops <= allowed or any(n.domain for n in model.graph.node):
+        raise ValueError("Unexpected arithmetic graph operator")
+    if sha256(raw).hexdigest() != MATH_SHA:
+        raise ValueError("Unexpected walking graph digest")
     b = Slot(raw)
     rng = np.random.default_rng(8107)
     peak = 0
@@ -171,9 +180,10 @@ def verify():
             expected = (goal - BASE) * V / (0.9 * 7.4)
             actual = b(x)
             peak = max(peak, float(max(abs(expected - actual))))
-            assert int(b.phase.flat[0]) == ref.phase
-    assert peak < 4e-6, peak
-    assert sha256(raw).hexdigest() == MATH_SHA
+            if int(b.phase.flat[0]) != ref.phase:
+                raise ValueError("Phase disagreement")
+    if not peak < 4e-6:
+        raise ValueError("Joint target disagreement", peak)
     print(len(raw), sha256(raw).hexdigest(), sorted(ops), peak)
 
 

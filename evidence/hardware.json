@@ -28,8 +28,10 @@
       "longest_gap_seconds": 9.060573902000002,
       "projected_odometry_m": 0.02582763234599558,
       "verified_off": true,
-      "telemetry_pass": false
-    }
+      "telemetry_pass": false,
+      "walk_10s_pass": false
+    },
+    "walk_data_sha256": "92a5a97ca1f9c1cc2757d03a9366a28e25c452fdcd675934ae84c513199e92fd"
   },
   "live14": {
     "walk_sha256": "78a242defc6a4d032581eaffc946dce03f565533d18ecb29451bc25b5aca4d47",
@@ -64,8 +66,10 @@
       "longest_gap_seconds": 6.798280446,
       "projected_odometry_m": 0.2464760565351033,
       "verified_off": true,
-      "telemetry_pass": false
-    }
+      "telemetry_pass": false,
+      "walk_10s_pass": false
+    },
+    "walk_data_sha256": "18f44c0b59c15cc4becbd2cca8afdf6bcd75955e01c9b2b70a5be9585df26f4e"
   },
   "live15": {
     "walk_sha256": "ba227359cd4bc4b630f8fdea74a9e651b407d156ae0a9c23ef20cae45d7b575c",
@@ -102,8 +106,10 @@
       "longest_gap_seconds": 4.622918114000001,
       "projected_odometry_m": 0.7306046694569117,
       "verified_off": true,
-      "telemetry_pass": false
-    }
+      "telemetry_pass": false,
+      "walk_10s_pass": false
+    },
+    "walk_data_sha256": "615789fe45455e24c32baf00ab7edcda6f792f6994434d509afc55162aa3eb01"
   },
   "live16": {
     "walk_sha256": "9c3589792bee58b1ba5e2dd2833d188c220014947a61f64ed1448519379b7315",
@@ -140,7 +146,9 @@
       "longest_gap_seconds": 6.243574815000002,
       "projected_odometry_m": 0.6556709031027734,
       "verified_off": true,
-      "telemetry_pass": false
-    }
+      "telemetry_pass": false,
+      "walk_10s_pass": false
+    },
+    "walk_data_sha256": "b7e24d3cd735280b62baeb1f7a1aa33f874a61f11745db9cc5832cb14d8356e5"
   }
 }

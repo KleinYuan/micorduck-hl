@@ -41,6 +41,7 @@ class Environment(Plant):
         measured_start=False,
         open_circuit=False,
         scene_hook=None,
+        original_reset=False,
     ):
         check_version()
         self.measured_start = measured_start
@@ -49,7 +50,11 @@ class Environment(Plant):
         if (edge_height is None) != (far_surface is None):
             raise ValueError("specify both edge height and far surface")
         self.far_surface = far_surface
-        super().__init__(edge_height=edge_height, scene_hook=scene_hook)
+        super().__init__(
+            edge_height=edge_height,
+            scene_hook=scene_hook,
+            original_reset=original_reset,
+        )
         self.intervals = (
             None if intervals is None else np.asarray(intervals, dtype=float).copy()
         )
@@ -174,10 +179,14 @@ class Environment(Plant):
         mj.mj_forward(m, d)
         jac = np.empty((3, m.nv))
         vel = []
+        floors = self.floor_ids[:1] if self.original_reset else self.floor_ids
         for hit in d.contact:
-            if 0 in hit.geom:
-                mj.mj_jac(m, d, jac, None, hit.pos, m.geom_bodyid[max(hit.geom)])
-                vel.append(jac @ d.qvel)
+            a, b = hit.geom
+            if a not in floors and b not in floors:
+                continue
+            other = b if a in floors else a
+            mj.mj_jac(m, d, jac, None, hit.pos, m.geom_bodyid[other])
+            vel.append(jac @ d.qvel)
         d.qpos[2] += 0.003
         if vel:
             d.qvel[:3] = -weight * np.clip(np.mean(vel, axis=0), -0.6, 0.6)

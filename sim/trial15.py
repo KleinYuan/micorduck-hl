@@ -64,14 +64,16 @@ def replay(config, cfg):
 def main():
     report = json.loads((DATA / "trial15.json").read_text())
     cfg = json.loads((DATA / "hardware.json").read_text())["live15"]
-    assert report["sha256"]["walk.onnx"] == cfg["walk_sha256"]
+    if report["sha256"]["walk.onnx"] != cfg["walk_sha256"]:
+        raise ValueError("Mismatched walking graph digests")
     # Read reference telemetry only for scoring. The schedule stops when the robot braked.
     with (
         np.load(DATA / "tracks.npz", allow_pickle=False) as ref,
         np.load(DATA / "live15-walk.npz", allow_pickle=False) as z,
     ):
         r, _ = start("trial15")
-        assert not np.any(r.command[:PRE])
+        if np.any(r.command[:PRE]):
+            raise ValueError("Unexpected motion in the warmup command")
         np.testing.assert_array_equal(r.command[PRE:], z["applied"][1:, 0])
         np.testing.assert_allclose(
             np.diff(z["time"][1:]), r.intervals[PRE:], atol=1e-12

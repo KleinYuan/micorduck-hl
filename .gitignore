@@ -5,3 +5,21 @@ vendor/
 *.onnx
 .ruff_cache/
 .pytest_cache/
+
+# Keep machine settings, local access files and unreviewed recordings out of Git.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.ssh/
+.DS_Store
+*.log
+*.jsonl
+*.ndjson
+*.mov
+*.mp4
+*.gif
+*.wav
+*.bag
+*.bundle

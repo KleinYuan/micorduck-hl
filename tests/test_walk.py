@@ -60,6 +60,32 @@ class TestGait(unittest.TestCase):
                 self.assertLessEqual(abs(b), limit)
                 self.assertLessEqual(abs(b - a), 0.87500001)
 
+    def test_invalid_packet_leaves_state_unchanged(self):
+        g = walk.Gait()
+        obs = [0.0] * 14
+        g.step(obs, 0.035, 0.0, 0.18)
+        before = vars(g).copy()
+        for i in range(17):
+            for bad in (math.inf, -math.inf, math.nan):
+                values = [*obs, 0.035, 0.0, 0.18]
+                values[i] = bad
+                with self.assertRaises(ValueError):
+                    g.step(values[:14], *values[14:])
+                self.assertEqual(vars(g), before)
+        for q in ([], obs[:-2], obs + [1], [1.5] + obs[1:]):
+            with self.assertRaises(ValueError):
+                g.step(q, 0.035, 0.0, 0.18)
+            self.assertEqual(vars(g), before)
+
+    def test_independent_gaits(self):
+        baseline = walk.Gait()
+        variant = walk.Gait((*walk.TUNING[:-1], 0.0))
+        args = ([0.0] * 14, 0.035, 0.0, 0.18)
+        base = baseline.step(*args)
+        self.assertEqual(variant.phase, 0)
+        self.assertNotEqual(base[2], variant.step(*args)[2])
+        self.assertEqual(walk.Gait().step(*args), base)
+
     def test_channel_count(self):
         for n in (13, 15):
             with self.assertRaises(ValueError):

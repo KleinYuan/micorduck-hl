@@ -8,7 +8,16 @@ import numpy as np
 
 @lru_cache
 def bank():
-    keys = "centers actions scales units slopes lower upper radius".split()
+    keys = [
+        "centers",
+        "actions",
+        "scales",
+        "units",
+        "slopes",
+        "lower",
+        "upper",
+        "radius",
+    ]
     with np.load(Path(__file__).with_name("tables.npz"), allow_pickle=False) as z:
         return tuple(z[k] for k in keys)
 
@@ -55,7 +64,8 @@ class Controller:
 
     def __init__(self, gains):
         _, self.boost, self.neck, self.rate, history, *balance = gains
-        assert history
+        if not history:
+            raise ValueError("Walking feedback requires history")
         self.yaw_gain, self.sagittal, self.lateral = balance[:3]
         self.lead, self.trim, self.roll_gain = balance[3:6] or (0.0, 0.0, 15.0)
         self.hip_roll, self.center, self.hip_pitch = (balance[6:] + [0.0, 0.0, 0.0])[:3]

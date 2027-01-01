@@ -35,7 +35,8 @@ def samples(file):
                 (policy.step(BASE, gx, rate, SPEED)[2] - BASE[2]) * V / (0.9 * 7.4)
             )
             a, b = factory(x)[2], scalar(x)[2]
-            assert abs(expected - b) < 4e-6
+            if not (abs(expected - b) < 4e-06):
+                raise ValueError("Response grid disagrees with Python gait")
             yield gx, rate, a, b
 
 

@@ -1,6 +1,6 @@
 """50 Hz timed walk. Pure scalar math. No model loader or other dependencies."""
 
-from math import cos, pi, sin
+from math import cos, isfinite, pi, sin
 
 SPEED = 0.18
 LIMITS = (0.44, 0.38, 1.57, 1.57, 1.57)
@@ -9,10 +9,19 @@ TUNING = (0.875, -0.039, 0.093, 0.633, 0.351, -0.079)
 
 
 class Gait:
-    speed = amplitude = phase = 0
+    def __init__(self, tuning=TUNING):
+        self.tuning = tuple(tuning)
+        if len(self.tuning) != 6 or not all(map(isfinite, self.tuning)):
+            raise ValueError("Expected six finite gait constants")
+        self.speed = self.amplitude = self.phase = 0
 
     def step(self, q, g, omega, forward):
-        ratio, trim, swing, lift, sway, drive = TUNING
+        # Reject invalid measurements before advancing the clock or filters.
+        if len(q) != 14 or not all(map(isfinite, (*q, g, omega, forward))):
+            raise ValueError("Expected 14 joint angles and finite observations")
+        if any(abs(x) > m + 1 for x, m in zip(q, BOUNDS)):
+            raise ValueError("Encoder and joint bounds do not overlap")
+        ratio, trim, swing, lift, sway, drive = self.tuning
         self.speed = 0.8 * self.speed + 0.2 * max(0, min(forward / SPEED, 1))
         a = self.amplitude = max(self.speed, self.amplitude - 0.05)
         self.phase = (self.phase + (a > 0.01)) % 16
@@ -33,7 +42,9 @@ class Gait:
         targets = leg(1) + (0.28, 0.32, 0, 0) + leg(-1)
 
         def goal(x, target, m):
-            clip = lambda v: max(-m, min(m, v))
+            def clip(v):
+                return max(-m, min(m, v))
+
             y = clip(max(x - 1, min(x + 1, target)))
             return clip(x + ratio * (y - x))
 

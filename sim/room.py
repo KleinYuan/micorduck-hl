@@ -19,8 +19,13 @@ def furnish(spec):
 
 
 @lru_cache
-def scene():
-    return Environment(edge_height=D, far_surface="wood", scene_hook=furnish)
+def scene(original_reset=False):
+    return Environment(
+        edge_height=D,
+        far_surface="wood",
+        scene_hook=furnish,
+        original_reset=original_reset,
+    )
 
 
 MAT_CORNER = np.array([0.613, -0.021])
@@ -34,11 +39,13 @@ def historical(intervals):
         edge_height=DROP,
         far_surface="wood",
         intervals=intervals,
+        original_reset=True,  # Reproduce the filmed trial exactly.
     )
     # Both runs use the same finite mat over wood. The corner and angle are
     # estimated from the video. The thickness is an assumption.
     m = p.m
-    assert list(m.bvh_nodeid[:3]) == [-1, 0, 1] and m.body_bvhnum[0] == 3
+    if list(m.bvh_nodeid[:3]) != [-1, 0, 1] or m.body_bvhnum[0] != 3:
+        raise ValueError("Unexpected collision structure for the historical floor")
     a = MAT_ANGLE
     rot = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
     m.geom_size[0] = [0.91, 0.305, DROP / 2]
