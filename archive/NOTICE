@@ -1,0 +1,5 @@
+MicroDuck Heuristic Learning
+Source motion models and manifest by Pollen Robotics
+https://huggingface.co/pollen-robotics/microduck-policies/tree/9a27b7ae49d1d1fadfaeb8e0a4a783514319d8dc
+Apache License 2.0
+This project derived quantized analytic local gains, sampled action values, reference poses and bounds from those models. The compressed coefficient bank and implementation have been modified for a bounded approximation. They are not factory firmware.

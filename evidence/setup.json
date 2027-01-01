@@ -1,0 +1,101 @@
+[
+  {
+    "id": "factory1",
+    "source_sha256": "fec46a057f3fe6f00397939123340a528622a57f9d313ad11e8087626a433b7e",
+    "requested": "factory",
+    "recovery_gain": 200,
+    "math_sha256": "c0b34e8e175414fee75e786447c6a731d8ada258ecddbbbd8f312374877e926b",
+    "stock_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "packets": 267,
+    "timed_packets": 0,
+    "stop": "('abort', 'current')"
+  },
+  {
+    "id": "pair1",
+    "source_sha256": "2e9160f7e47e14252640796606c0a62b890c08b2f1f1095c36c1ac8118c1fa59",
+    "requested": "pair",
+    "recovery_gain": 200,
+    "math_sha256": "c0b34e8e175414fee75e786447c6a731d8ada258ecddbbbd8f312374877e926b",
+    "stock_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "packets": 129,
+    "timed_packets": 0,
+    "stop": "('abort', 'current')"
+  },
+  {
+    "id": "pair2",
+    "source_sha256": "2c90a5f5977d7065544e589114c53fc161106039a60507125d1315f506355495",
+    "requested": "pair",
+    "recovery_gain": 200,
+    "math_sha256": "485a85dd97663d47c691a85bf52857c59b78fb49d20a792e18c5f9a57031a942",
+    "stock_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "packets": 106,
+    "timed_packets": 0,
+    "stop": "('abort', 'current')"
+  },
+  {
+    "id": "pair3",
+    "source_sha256": "83b4914c24797ef9ae0dc80285c1c29eb3a8d47a16d51b434f5002a145d68563",
+    "requested": "pair",
+    "recovery_gain": 200,
+    "math_sha256": "485a85dd97663d47c691a85bf52857c59b78fb49d20a792e18c5f9a57031a942",
+    "stock_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "packets": 93,
+    "timed_packets": 0,
+    "stop": "('abort', 'current')"
+  },
+  {
+    "id": "pair4",
+    "source_sha256": "ff229c2572231449bbda5eafce5bb3eee0dba541c4b8b62bbd42ffb30a209c24",
+    "requested": "pair",
+    "recovery_gain": 136,
+    "math_sha256": "485a85dd97663d47c691a85bf52857c59b78fb49d20a792e18c5f9a57031a942",
+    "stock_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "packets": 114,
+    "timed_packets": 0,
+    "stop": "('abort', 'current')"
+  },
+  {
+    "id": "pair5",
+    "source_sha256": "aa428968aba46b12ab461b3b85c46b818155ea34785443584cdf71e7d5be8b54",
+    "requested": "pair",
+    "recovery_gain": 110,
+    "math_sha256": "485a85dd97663d47c691a85bf52857c59b78fb49d20a792e18c5f9a57031a942",
+    "stock_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "packets": 376,
+    "timed_packets": 0,
+    "stop": "('abort', 'current')"
+  },
+  {
+    "id": "pair6",
+    "source_sha256": "1efe634b986f28cf8bce84a51c1cf2515c9caaba88a76a1e726116bdf31ae798",
+    "requested": "pair",
+    "recovery_gain": 110,
+    "math_sha256": "485a85dd97663d47c691a85bf52857c59b78fb49d20a792e18c5f9a57031a942",
+    "stock_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "packets": 283,
+    "timed_packets": 0,
+    "stop": "('abort', 'current')"
+  },
+  {
+    "id": "pair7",
+    "source_sha256": "167270969b31fc5371cacf51d9260f947a7568c4f970b2f0b1efc3051d3f2bc4",
+    "requested": "pair",
+    "recovery_gain": 200,
+    "math_sha256": "8e534084d38d20e2316f6bf3d367cc9353c0b9bda41fa2f0c3b73cff4b35ca89",
+    "stock_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "packets": 291,
+    "timed_packets": 0,
+    "stop": "('abort', 'current')"
+  },
+  {
+    "id": "pair8",
+    "source_sha256": "2d897320c50285ac7d86ba1b1c980c6e0d73e1472955eb4861d60a12ae6c076e",
+    "requested": "pair",
+    "recovery_gain": 200,
+    "math_sha256": "8e534084d38d20e2316f6bf3d367cc9353c0b9bda41fa2f0c3b73cff4b35ca89",
+    "stock_sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+    "packets": 115,
+    "timed_packets": 0,
+    "stop": "('abort', 'current')"
+  }
+]
